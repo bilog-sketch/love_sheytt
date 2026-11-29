@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wanna date with me?</title>
+<style>
+:root{--page:#ffd6e0;--text:#4a1f2e;--yes:#2fb36d;--no:#e0245e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#3a1a26;--text:#ffeef3}}
+:root[data-theme="dark"]{--page:#3a1a26;--text:#ffeef3}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--text);font-family:"Comic Sans MS","Comic Sans",cursive;text-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.box{padding:20px;width:100%}
+.emoji{font-size:80px}
+h1{font-size:32px;margin:10px 0 30px}
+.buttons{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+button{font-family:inherit;color:#fff;border:none;border-radius:12px;cursor:pointer}
+#yes{background:var(--yes);font-size:20px;padding:12px 28px;transition:all .2s}
+#no{background:var(--no);font-size:20px;padding:12px 28px;transition:left .25s,top .25s}
+#no.moving{position:fixed}
+#msg{display:none}
+#msg h1{font-size:36px}
+</style>
+</head>
+<body>
+<div class="box" id="question">
+  <div class="emoji" id="emoji">🥺</div>
+  <h1>Wanna date with me?</h1>
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+</div>
+<div class="box" id="msg">
+  <div class="emoji">🥰</div>
+  <h1>Yay! See you on our date! ❤️</h1>
+</div>
+<script>
+var yes = document.getElementById("yes");
+var no = document.getElementById("no");
+var size = 20;
+var faces = ["🥺", "😢", "😭", "🥹", "💔"];
+var count = 0;
+
+function moveNo() {
+  // move the No button to a random place on the screen
+  var maxLeft = window.innerWidth - no.offsetWidth - 10;
+  var maxTop = window.innerHeight - no.offsetHeight - 10;
+  no.classList.add("moving");
+  no.style.left = Math.max(10, Math.random() * maxLeft) + "px";
+  no.style.top = Math.max(10, Math.random() * maxTop) + "px";
+
+  // make the Yes button bigger
+  size += 8;
+  yes.style.fontSize = size + "px";
+  yes.style.padding = size * 0.6 + "px " + size * 1.4 + "px";
+
+  // change the emoji
+  count++;
+  document.getElementById("emoji").textContent = faces[count % faces.length];
+}
+
+no.addEventListener("mouseover", moveNo);
+no.addEventListener("touchstart", function (e) {
+  e.preventDefault();
+  moveNo();
+});
+no.addEventListener("click", moveNo);
+
+yes.addEventListener("click", function () {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("msg").style.display = "block";
+  no.style.display = "none";
+});
+</script>
+</body>
+</html>
