@@ -1,9 +1,13 @@
+
+
+Wanna date with me
+ · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Open mo yahh</title>
+<title>Wanna date with me?</title>
 <style>
 :root{--page:#ffd6e0;--text:#4a1f2e;--yes:#2fb36d;--no:#e0245e;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -12,7 +16,8 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html,body{height:100%;margin:0}
 body{background:var(--page);color:var(--text);font-family:"Comic Sans MS","Comic Sans",cursive;text-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .box{padding:20px;width:100%}
-.emoji{font-size:80px}
+/* picture size: change the numbers here */
+.emoji{width:120px;height:120px;object-fit:contain;display:block;margin:0 auto}
 h1{font-size:32px;margin:10px 0 30px}
 .buttons{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
 button{font-family:inherit;color:#fff;border:none;border-radius:12px;cursor:pointer}
@@ -25,7 +30,8 @@ button{font-family:inherit;color:#fff;border:none;border-radius:12px;cursor:poin
 </head>
 <body>
 <div class="box" id="question">
-  <div class="emoji" id="emoji">🥺</div>
+  <!-- FIRST PICTURE: change src to your image file -->
+  <img class="emoji" id="emoji" src="sad1.png" alt="">
   <h1>Wanna date with me?</h1>
   <div class="buttons">
     <button id="yes">Yes</button>
@@ -33,16 +39,20 @@ button{font-family:inherit;color:#fff;border:none;border-radius:12px;cursor:poin
   </div>
 </div>
 <div class="box" id="msg">
-  <div class="emoji">🥰</div>
+  <!-- HAPPY PICTURE (after Yes): change src to your image file -->
+  <img class="emoji" src="happy.png" alt="">
   <h1>Yay! See you on our date! ❤️</h1>
 </div>
 <script>
 var yes = document.getElementById("yes");
 var no = document.getElementById("no");
 var size = 20;
-var faces = ["🥺", "😢", "😭", "🥹", "💔"];
+ 
+// SAD PICTURES that change each time "No" is dodged.
+// Put your image file names here (same folder as this HTML file).
+var faces = ["sad1.png", "sad2.png", "sad3.png", "sad4.png", "sad5.png"];
 var count = 0;
-
+ 
 function moveNo() {
   // move the No button to a random place on the screen
   var maxLeft = window.innerWidth - no.offsetWidth - 10;
@@ -50,24 +60,24 @@ function moveNo() {
   no.classList.add("moving");
   no.style.left = Math.max(10, Math.random() * maxLeft) + "px";
   no.style.top = Math.max(10, Math.random() * maxTop) + "px";
-
+ 
   // make the Yes button bigger
   size += 8;
   yes.style.fontSize = size + "px";
   yes.style.padding = size * 0.6 + "px " + size * 1.4 + "px";
-
-  // change the emoji
+ 
+  // change the picture
   count++;
-  document.getElementById("emoji").textContent = faces[count % faces.length];
+  document.getElementById("emoji").src = faces[count % faces.length];
 }
-
+ 
 no.addEventListener("mouseover", moveNo);
 no.addEventListener("touchstart", function (e) {
   e.preventDefault();
   moveNo();
 });
 no.addEventListener("click", moveNo);
-
+ 
 yes.addEventListener("click", function () {
   document.getElementById("question").style.display = "none";
   document.getElementById("msg").style.display = "block";
@@ -76,3 +86,5 @@ yes.addEventListener("click", function () {
 </script>
 </body>
 </html>
+ 
+Claude finished the response
