@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +27,7 @@ button{font-family:inherit;color:#fff;border:none;border-radius:12px;cursor:poin
 <body>
 <div class="box" id="question">
   <!-- FIRST PICTURE: change src to your image file -->
-  <img class="emoji" id="emoji" src="sad1.png" alt="">
+  <img class="emoji" id="emoji" src="sad1.jpeg" alt="">
   <h1>Wanna date with me?</h1>
   <div class="buttons">
     <button id="yes">Yes</button>
@@ -44,12 +43,12 @@ button{font-family:inherit;color:#fff;border:none;border-radius:12px;cursor:poin
 var yes = document.getElementById("yes");
 var no = document.getElementById("no");
 var size = 20;
- 
+
 // SAD PICTURES that change each time "No" is dodged.
 // Put your image file names here (same folder as this HTML file).
 var faces = ["sad1.jpeg", "sad2.jpeg", "sad3.jpeg", "sad4.jpeg", "mark.jpeg"];
 var count = 0;
- 
+
 function moveNo() {
   // move the No button to a random place on the screen
   var maxLeft = window.innerWidth - no.offsetWidth - 10;
@@ -57,24 +56,24 @@ function moveNo() {
   no.classList.add("moving");
   no.style.left = Math.max(10, Math.random() * maxLeft) + "px";
   no.style.top = Math.max(10, Math.random() * maxTop) + "px";
- 
+
   // make the Yes button bigger
   size += 8;
   yes.style.fontSize = size + "px";
   yes.style.padding = size * 0.6 + "px " + size * 1.4 + "px";
- 
+
   // change the picture
   count++;
   document.getElementById("emoji").src = faces[count % faces.length];
 }
- 
+
 no.addEventListener("mouseover", moveNo);
 no.addEventListener("touchstart", function (e) {
   e.preventDefault();
   moveNo();
 });
 no.addEventListener("click", moveNo);
- 
+
 yes.addEventListener("click", function () {
   document.getElementById("question").style.display = "none";
   document.getElementById("msg").style.display = "block";
@@ -83,5 +82,3 @@ yes.addEventListener("click", function () {
 </script>
 </body>
 </html>
- 
-Claude finished the response
